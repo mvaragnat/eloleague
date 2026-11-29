@@ -98,6 +98,8 @@ en:
     title: "Events"
     intro_html: "All tournaments and events of the community. For more details, join us on %{discord}."
     upcoming_title: "Upcoming events"
+    ongoing_and_upcoming_title: "Ongoing and upcoming events"
+    ongoing: "Ongoing"
     no_upcoming: "No event announced yet."
     date_tbd: "Date to be confirmed"
     online: "Online"

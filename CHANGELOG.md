@@ -1,3 +1,7 @@
+## 2026-11-29
+
+- Feature — Game site "Events" page: ongoing events are now listed. Running tournaments (even when they started before today) and events whose dates cover today now appear at the top of the event cards with an "Ongoing" badge, and the section is then titled "Ongoing and upcoming events". They used to disappear from the page as soon as their start date was past.
+
 ## 2026-11-12
 
 - Fix — "New game" form: when a game system has several scoring systems, the chosen one now shows its summary and its description (e.g. the Confrontation score → tournament points table). Only its name was shown, and the score checks of the form (max per player, fixed or max total) were not applied.

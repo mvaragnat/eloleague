@@ -69,6 +69,8 @@ fr:
     title: "Événements"
     intro_html: "Tous les tournois et événements de la communauté. Pour plus de détails, rendez-vous sur %{discord}."
     upcoming_title: "Événements à venir"
+    ongoing_and_upcoming_title: "Événements en cours et à venir"
+    ongoing: "En cours"
     no_upcoming: "Aucun événement annoncé pour le moment."
     date_tbd: "Date à confirmer"
     online: "En ligne"

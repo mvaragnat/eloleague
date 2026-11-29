@@ -10,14 +10,20 @@
 </div>
 
 <div class="site-home">
-  <h2 id="upcoming-title" class="site-home__section-title site-home__upcoming-title"><%= t('game_site_home.upcoming_title') %></h2>
+  <h2 id="upcoming-title" class="site-home__section-title site-home__upcoming-title"><%= t(@upcoming_tournaments.any?(&:in_progress?) ? 'game_site_home.ongoing_and_upcoming_title' : 'game_site_home.upcoming_title') %></h2>
 
   <section class="site-home__upcoming" aria-labelledby="upcoming-title">
     <% if @upcoming_tournaments.any? %>
       <div class="event-grid">
         <% @upcoming_tournaments.each do |tournament| %>
-          <%= link_to tournament_path(tournament), class: 'event-card' do %>
-            <div class="event-card__date"><%= event_dates(tournament) || t('game_site_home.date_tbd') %></div>
+          <% in_progress = tournament.in_progress? %>
+          <%= link_to tournament_path(tournament), class: ['event-card', ('event-card--ongoing' if in_progress)] do %>
+            <div class="event-card__header">
+              <span class="event-card__date"><%= event_dates(tournament) || t('game_site_home.date_tbd') %></span>
+              <% if in_progress %>
+                <span class="tournament-state tournament-state--running"><%= t('game_site_home.ongoing') %></span>
+              <% end %>
+            </div>
             <h3 class="event-card__title"><%= tournament.name %></h3>
             <% place = tournament.online ? t('game_site_home.online') : tournament.location.presence %>
             <% if place %>

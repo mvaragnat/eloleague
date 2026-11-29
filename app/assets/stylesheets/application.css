@@ -631,6 +631,8 @@ input:focus, select:focus, textarea:focus {
   transition: border-color .15s ease, transform .15s ease;
 }
 .event-card:hover, .event-card:focus-visible { border-color: var(--blue-500); transform: translateY(-2px); color: var(--text-strong); }
+.event-card--ongoing { border-color: var(--accent-border-strong); }
+.event-card__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 0.5rem; }
 .event-card__date { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blue-500); }
 .event-card__title { margin: 0; font-size: 1.25rem; line-height: 1.25; }
 .event-card__meta { font-size: 0.95rem; color: var(--text-muted); }
