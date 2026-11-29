@@ -6,7 +6,7 @@ fr:
       app:
         name: "Epic League"
         logo: "EPIC ARMAGEDDON"
-        description: "Tournois, classements et statistiques de la communauté Epic Armageddon francophone."
+        description: "Tournois, événements et statistiques de la communauté Epic Armageddon francophone."
       auth:
         signup_subtitle: "Créez votre compte Epic League"
       welcome: "Bienvenue sur Epic League"
@@ -22,7 +22,7 @@ fr:
       app:
         name: "Trench Crusade League"
         logo: "Trench Crusade"
-        description: "Tournois, classements et statistiques de la communauté Trench Crusade francophone."
+        description: "Tournois, événements et statistiques de la communauté Trench Crusade francophone."
       auth:
         signup_subtitle: "Créez votre compte Trench Crusade League"
       welcome: "Bienvenue sur Trench Crusade League"
@@ -38,7 +38,7 @@ fr:
       app:
         name: "Confrontation League"
         logo: "Confrontation"
-        description: "Tournois, classements et statistiques de la communauté Confrontation francophone."
+        description: "Tournois, événements et statistiques de la communauté Confrontation francophone."
       auth:
         signup_subtitle: "Créez votre compte Confrontation League"
       welcome: "Bienvenue sur Confrontation League"
