@@ -7,6 +7,7 @@ module Game
     belongs_to :game_system, class_name: 'Game::System'
 
     has_many :game_participations, class_name: 'Game::Participation', dependent: :restrict_with_exception
+    has_many :tournament_registrations, class_name: 'Tournament::Registration', dependent: :restrict_with_exception
     has_one :faction_rating, dependent: :delete
     has_many :faction_rating_resets, dependent: :delete_all
 
