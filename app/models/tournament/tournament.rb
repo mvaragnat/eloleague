@@ -107,6 +107,14 @@ module Tournament
       running? || completed?
     end
 
+    # Running, or its dates cover today (a multi-day event not yet switched to running).
+    def in_progress?
+      return true if running?
+      return false unless starts_at && ends_at
+
+      starts_at <= Time.current && ends_at >= Time.current.beginning_of_day
+    end
+
     def state_label
       I18n.t("tournaments.state.#{state}", default: state.to_s.humanize)
     end

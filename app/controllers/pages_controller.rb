@@ -19,10 +19,13 @@ class PagesController < ApplicationController
   def render_game_site_home
     tournaments = Tournament::Tournament.where(game_system: Current.game_system).where.not(state: %w[draft cancelled])
 
+    # Ongoing events come first, then the upcoming ones by date.
     @upcoming_tournaments = tournaments.where.not(state: 'completed')
-                                       .where('starts_at IS NULL OR starts_at >= ?', Time.current.beginning_of_day)
+                                       .where("state = 'running' OR starts_at IS NULL OR starts_at >= :today " \
+                                              'OR ends_at >= :today', today: Time.current.beginning_of_day)
                                        .includes(:creator)
-                                       .order(Arel.sql('starts_at ASC NULLS LAST'), :created_at)
+                                       .order(Arel.sql("CASE WHEN state = 'running' THEN 0 ELSE 1 END"),
+                                              Arel.sql('starts_at ASC NULLS LAST'), :created_at)
                                        .limit(UPCOMING_LIMIT)
     @past_tournaments = tournaments.where(state: 'completed')
                                    .includes(:creator)

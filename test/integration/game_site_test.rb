@@ -167,6 +167,33 @@ class GameSiteTest < ActionDispatch::IntegrationTest
     assert_select '.leaderboard__points', '42 pts'
   end
 
+  test 'game site home lists ongoing events first' do
+    host! SITE_HOST
+    @chess_tournament.update!(starts_at: 3.days.from_now)
+    running = create_tournament('Chess Running', game_systems(:chess))
+    running.update!(state: 'running', starts_at: 2.days.ago)
+    multi_day = create_tournament('Chess Weekend', game_systems(:chess))
+    multi_day.update!(starts_at: 1.day.ago, ends_at: 1.day.from_now)
+    over = create_tournament('Chess Over', game_systems(:chess))
+    over.update!(starts_at: 3.days.ago, ends_at: 2.days.ago)
+
+    get root_path(locale: :en)
+    assert_select '#upcoming-title', 'Ongoing and upcoming events'
+    assert_select '.event-card__title' do |titles|
+      assert_equal ['Chess Running', 'Chess Weekend', 'Chess Open'], titles.map(&:text)
+    end
+    assert_select '.event-card--ongoing', 2
+    assert_select '.event-card--ongoing .tournament-state', 'Ongoing'
+  end
+
+  test 'game site home keeps the upcoming title without ongoing event' do
+    host! SITE_HOST
+    @chess_tournament.update!(starts_at: 3.days.from_now)
+    get root_path(locale: :en)
+    assert_select '#upcoming-title', 'Upcoming events'
+    assert_select '.event-card--ongoing', 0
+  end
+
   test 'game site home stays visible when signed in' do
     host! SITE_HOST
     sign_in @user

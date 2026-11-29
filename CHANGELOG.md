@@ -1,5 +1,6 @@
 ## 2026-11-29
 
+- Feature — Game site "Events" page: ongoing events are now listed. Running tournaments (even when they started before today) and events whose dates cover today now appear at the top of the event cards with an "Ongoing" badge, and the section is then titled "Ongoing and upcoming events". They used to disappear from the page as soon as their start date was past.
 - Fix — Sign up: submitting the form again after a password confirmation mismatch no longer ends on a "Not Found" page (the account was created, but the player was sent to `/users`, which has no page). Devise pages no longer store the return location, and the unused `users#index` route is removed.
 
 ## 2026-11-12
