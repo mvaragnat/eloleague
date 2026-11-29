@@ -1,3 +1,7 @@
+## 2026-11-29
+
+- Fix — Sign up: submitting the form again after a password confirmation mismatch no longer ends on a "Not Found" page (the account was created, but the player was sent to `/users`, which has no page). Devise pages no longer store the return location, and the unused `users#index` route is removed.
+
 ## 2026-11-12
 
 - Fix — "New game" form: when a game system has several scoring systems, the chosen one now shows its summary and its description (e.g. the Confrontation score → tournament points table). Only its name was shown, and the score checks of the form (max per player, fixed or max total) were not applied.

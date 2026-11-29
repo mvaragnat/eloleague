@@ -82,8 +82,10 @@ class ApplicationController < ActionController::Base
     store_location_for(:user, request.referer)
   end
 
+  # Not on Devise pages: their referer is the auth form itself (e.g. /users after a failed sign up),
+  # which would become the post sign-in/sign-up redirect target.
   def storable_location?
-    !user_signed_in? && request.referer.present? && request.format.html? && !request.xhr?
+    !devise_controller? && !user_signed_in? && request.referer.present? && request.format.html? && !request.xhr?
   end
 
   protected
