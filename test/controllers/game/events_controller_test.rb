@@ -32,6 +32,27 @@ module Game
       assert_includes @response.body, 'Bravo list'
     end
 
+    test 'direct visit renders a full page with the game and army lists, not a modal' do
+      event = create_event_with_lists
+
+      get game_event_path(event, locale: I18n.locale)
+      assert_response :success
+      assert_select '.modal-overlay', count: 0
+      assert_select '.army-list-page .card-header h3', text: /#{I18n.t('games.game_of')}/
+      assert_select 'a[href=?]', dashboard_path(locale: I18n.locale)
+      assert_includes @response.body, 'Alpha list'
+      assert_includes @response.body, 'Bravo list'
+    end
+
+    test 'turbo frame request renders the army lists modal' do
+      event = create_event_with_lists
+
+      get game_event_path(event, locale: I18n.locale), headers: { 'Turbo-Frame' => 'modal' }
+      assert_response :success
+      assert_select 'turbo-frame#modal .modal-overlay'
+      assert_includes @response.body, 'Alpha list'
+    end
+
     test 'should get new game form' do
       get new_game_event_path
       assert_response :success
@@ -102,6 +123,16 @@ module Game
       }
 
       assert_response :unprocessable_content
+    end
+
+    private
+
+    def create_event_with_lists
+      event = Game::Event.new(game_system: @system, played_at: Time.current)
+      event.game_participations.build(user: @user, score: 10, faction: @f1, army_list: 'Alpha list')
+      event.game_participations.build(user: @opponent, score: 8, faction: @f2, army_list: 'Bravo list')
+      event.save!
+      event
     end
   end
 end

@@ -69,6 +69,7 @@ en:
     shared:
       cancel: "Cancel"
       save: "Save"
+      close: "Close"
   "yes": "Yes"
   "no": "No"
   footer:
@@ -158,6 +159,8 @@ en:
       non_competitive_checkbox_text: "Unusual format, introduction game, or house rules. This game must not be counted in statistics"
     view_army_list: "View my army list"
     view_army_lists: "Army lists"
+    show:
+      back_to_dashboard: "My dashboard"
     participants: "Participants"
     no_games: "No games played yet"
     create:

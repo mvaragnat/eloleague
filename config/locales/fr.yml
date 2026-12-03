@@ -40,6 +40,7 @@ fr:
     shared:
       cancel: "Annuler"
       save: "Enregistrer"
+      close: "Fermer"
   "yes": "Oui"
   "no": "Non"
   footer:
@@ -129,6 +130,8 @@ fr:
       non_competitive_checkbox_text: "Format inhabituel, partie d'initiation ou avec des règles maison. Cette partie ne doit pas être comptée dans les statistiques"
     view_army_list: "Voir les listes d'armée"
     view_army_lists: "Listes d'armée"
+    show:
+      back_to_dashboard: "Mon tableau de bord"
     participants: "Participants"
     no_games: "Aucune partie jouée"
     create:

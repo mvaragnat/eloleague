@@ -62,7 +62,7 @@ end %>
         <% end %>
       </div>
     </div>
-    <% if my&.army_list.present? && !spectator? %>
+    <% if show_army_list_link? %>
       <div style="margin-top:0.5rem; text-align:center;">
         <%= link_to t('games.view_army_list', default: 'View my army list'), game_event_path(@event), class: 'btn', data: { turbo_frame: 'modal' } %>
       </div>

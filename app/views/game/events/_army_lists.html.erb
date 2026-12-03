@@ -1,0 +1,14 @@
+<% game.game_participations.each do |p| %>
+  <div class="card" style="margin-bottom:0.75rem;">
+    <div class="card-header">
+      <h3 style="margin:0; font-size:1rem;"><%= p.user.username %></h3>
+    </div>
+    <div class="card-body">
+      <% if p.army_list.present? %>
+        <pre class="army-list-pre"><%= p.army_list.strip %></pre>
+      <% else %>
+        <p class="card-date"><%= t('tournaments.show.no_army_list', default: 'No army list provided') %></p>
+      <% end %>
+    </div>
+  </div>
+<% end %>

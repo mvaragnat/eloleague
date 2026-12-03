@@ -1,0 +1,23 @@
+<%= turbo_frame_tag "modal" do %>
+  <div class="modal-overlay" data-controller="modal">
+    <div class="modal-card">
+      <h2><%= t('games.view_army_lists', default: 'Army lists') %></h2>
+
+      <% if game.tournament.present? %>
+        <div class="card" style="margin-bottom:0.75rem;">
+          <div class="card-header">
+            <h3 style="margin:0; font-size:1rem;">
+              <%= t('games.tournament_label', default: 'Tournament') %>:
+              <%= link_to game.tournament.name, tournament_path(game.tournament) %>
+            </h3>
+          </div>
+        </div>
+      <% end %>
+      <%= render 'game/events/army_lists', game: game %>
+
+      <div style="display:flex;justify-content:flex-end;gap:0.5rem;">
+        <%= link_to t('layouts.shared.close'), '#', data: { action: 'click->modal#close' }, class: 'btn' %>
+      </div>
+    </div>
+  </div>
+<% end %>
