@@ -8,9 +8,10 @@ class TournamentsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[index show]
   before_action :set_tournament,
                 only: %i[show register unregister check_in open_registration lock_registration finalize next_round
-                         update email_players export_members]
+                         destroy_last_round update email_players export_members]
   before_action :authorize_admin!,
-                only: %i[open_registration lock_registration finalize next_round update email_players export_members]
+                only: %i[open_registration lock_registration finalize next_round destroy_last_round update
+                         email_players export_members]
 
   def index
     # Populate Current.session/user even when authentication is not required
@@ -68,6 +69,7 @@ class TournamentsController < ApplicationController
       @can_move_to_next_round = @tournament.running?
       @move_block_reason = nil
     end
+    @can_destroy_last_round = last_round_destroyable?(last_round)
   end
 
   def new
@@ -239,6 +241,27 @@ class TournamentsController < ApplicationController
                 notice: t('tournaments.round_advanced', default: 'Moved to next round')
   end
 
+  # Swiss only: lets the organizer cancel the latest round (e.g. pairings generated too early)
+  # as long as none of its matches has been played. Byes do not count as played.
+  def destroy_last_round
+    last_round = @tournament.rounds.includes(:matches).order(:number).last
+    unless last_round_destroyable?(last_round)
+      return redirect_back(
+        fallback_location: tournament_path(@tournament),
+        alert: t('tournaments.cannot_destroy_round', default: 'This round can no longer be deleted')
+      )
+    end
+
+    ApplicationRecord.transaction do
+      last_round.destroy!
+      # The previous round was closed when this one was generated: reopen it
+      @tournament.rounds.find_by(number: last_round.number - 1)&.update!(state: 'pending')
+    end
+
+    redirect_to tournament_path(@tournament, tab: 1, round_tab: [@tournament.rounds.count - 1, 0].max),
+                notice: t('tournaments.round_destroyed', n: last_round.number, default: 'Round %<n>s deleted')
+  end
+
   def email_players
     subject = params[:email_subject].to_s.strip
     body = params[:email_body].to_s.strip
@@ -393,6 +416,10 @@ class TournamentsController < ApplicationController
       :championship_level,
       :require_registration_validation
     )
+  end
+
+  def last_round_destroyable?(last_round)
+    @tournament.swiss? && @tournament.running? && last_round.present? && !last_round.any_match_played?
   end
 
   def can_register?

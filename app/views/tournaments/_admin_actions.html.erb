@@ -20,6 +20,13 @@
               <span class="card-date" style="font-style:normal;"><%= move_block_reason %></span>
             <% end %>
           <% end %>
+          <% if local_assigns[:can_destroy_last_round] %>
+            <% last_round_number = tournament.rounds.maximum(:number) %>
+            <%= button_to t('tournaments.show.destroy_last_round', n: last_round_number, default: 'Delete round %{n}'),
+                          destroy_last_round_tournament_path(tournament), method: :delete, class: 'btn',
+                          form: { data: { turbo_confirm: t('tournaments.show.destroy_last_round_confirm', n: last_round_number,
+                                                           default: 'Delete round %{n} and its pairings?') } } %>
+          <% end %>
         <% end %>
 
         <%= button_to t('tournaments.show.finalize'), finalize_tournament_path(tournament), method: :post, class: 'btn' %>
