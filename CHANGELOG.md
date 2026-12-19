@@ -1,3 +1,7 @@
+## 2026-12-19
+
+- Feature — Swiss tournaments: the organizer can delete the latest round from the Admin tab ("Delete round N" button, with a confirmation) as long as none of its matches has been played (byes do not count). Its pairings are removed, the previous round is reopened, and the round can be generated again with "Move to next round".
+
 ## 2026-11-29
 
 - Feature — Game site "Events" page: ongoing events are now listed. Running tournaments (even when they started before today) and events whose dates cover today now appear at the top of the event cards with an "Ongoing" badge, and the section is then titled "Ongoing and upcoming events". They used to disappear from the page as soon as their start date was past.

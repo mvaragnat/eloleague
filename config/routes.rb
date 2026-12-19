@@ -59,6 +59,7 @@ Rails.application.routes.draw do
         post :open_registration
         post :lock_registration
         post :next_round
+        delete :destroy_last_round
         post :finalize
         post :email_players
         post :export_members
