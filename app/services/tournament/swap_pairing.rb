@@ -89,7 +89,22 @@ module Tournament
       ApplicationRecord.transaction do
         @match.update!((@slot == 'a' ? :a_user_id : :b_user_id) => target_user.id)
         other_match.update!((other_slot == 'a' ? :a_user_id : :b_user_id) => current_user_id)
+        [@match, other_match].each { |m| move_bye_winner_to_parent!(m) }
       end
+    end
+
+    # Elimination: the player of a bye leaf is already placed in the next match (BracketBuilder).
+    # When a swap changes who holds the bye, the next match must follow, or the former bye
+    # player would play twice and the new one would never advance.
+    def move_bye_winner_to_parent!(match)
+      parent = match.parent_match
+      return unless parent && match.child_slot.in?(%w[a b]) && match.child_matches.empty?
+      return if parent.game_event_id.present? || parent.result != 'pending'
+
+      players = [match.a_user_id, match.b_user_id].compact
+      return unless players.size == 1
+
+      parent.update!((match.child_slot == 'a' ? :a_user_id : :b_user_id) => players.first)
     end
   end
 end

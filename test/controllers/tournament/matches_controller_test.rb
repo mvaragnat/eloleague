@@ -469,5 +469,24 @@ module Tournament
       m2.reload
       assert_equal swap_user.id, m1.b_user_id
     end
+
+    test 'swap button and messages are translated' do
+      t = ::Tournament::Tournament.create!(name: 'Swap fr', creator: @creator, game_system: @system,
+                                           format: 'swiss', state: 'running')
+      round = t.rounds.create!(number: 1, state: 'pending')
+      m1 = t.matches.create!(round: round, a_user: @creator, b_user: @p2)
+      t.matches.create!(round: round, a_user: @p3, b_user: @p4)
+      sign_in @creator
+
+      get tournament_tournament_match_path(t, m1, locale: :fr)
+      assert_includes response.body, 'value="Échanger"'
+      assert_includes response.body, 'Joueur A'
+
+      patch reassign_tournament_tournament_match_path(t, m1, locale: :fr), params: { slot: 'a', user_id: @p3.id }
+      assert_equal 'Appariement mis à jour', flash[:notice]
+
+      patch reassign_tournament_tournament_match_path(t, m1, locale: :fr), params: { slot: 'a', user_id: '' }
+      assert_equal "Impossible d'échanger avec ce joueur", flash[:alert]
+    end
   end
 end

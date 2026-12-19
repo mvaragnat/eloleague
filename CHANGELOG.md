@@ -1,5 +1,7 @@
 ## 2026-12-19
 
+- Fix — Pairing swap ("Switch" on a match page): in an elimination bracket, swapping a player with the one who had a bye left the former bye player qualified for the next round while also playing in the first one, and the new bye player never advanced. The next match now follows the bye.
+- Fix — Pairing swap: the "Switch" button, the "Player A / Player B" labels and the confirmation and error messages were always shown in English (wrong translation keys). The swap block and the score fields no longer overflow the card on mobile, and the "Save" button is translated.
 - Feature — Swiss tournaments: the organizer can delete the latest round from the Admin tab ("Delete round N" button, with a confirmation) as long as none of its matches has been played (byes do not count). Its pairings are removed, the previous round is reopened, and the round can be generated again with "Move to next round".
 
 ## 2026-11-29

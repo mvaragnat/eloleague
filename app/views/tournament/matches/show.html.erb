@@ -19,32 +19,32 @@
     <div class="card-header">
       <h3>
         <% if @tournament.creator == Current.user && @match.game_event.blank? %>
-          <div style="display:grid; grid-template-columns: 1fr auto 1fr; gap:0.5rem; align-items:center;">
+          <div style="display:grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap:0.5rem; align-items:center;">
             <div>
-              <div class="card-date" style="margin-bottom:0.25rem;"><%= t('tournaments.pairing.player_a', default: 'Player A') %></div>
-              <%= form_with url: reassign_tournament_tournament_match_path(@tournament, @match), method: :patch, local: true, style: 'display:flex; gap:0.5rem; align-items:center;' do %>
+              <div class="card-date" style="margin-bottom:0.25rem;"><%= t('tournaments.show.pairing.player_a', default: 'Player A') %></div>
+              <%= form_with url: reassign_tournament_tournament_match_path(@tournament, @match), method: :patch, local: true, style: 'display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;' do %>
                 <%= hidden_field_tag :slot, 'a' %>
-                <select name="user_id" class="input" style="min-width:180px;">
+                <select name="user_id" class="input" style="flex:1 1 10rem; min-width:0; max-width:100%;">
                   <option value=""><%= @match.a_user.username %></option>
                   <% @eligible_users.each do |u| %>
                     <option value="<%= u.id %>"><%= u.username %></option>
                   <% end %>
                 </select>
-                <%= submit_tag t('tournaments.pairing.switch', default: 'Switch'), class: 'btn' %>
+                <%= submit_tag t('tournaments.show.pairing.switch', default: 'Switch'), class: 'btn' %>
               <% end %>
             </div>
             <div style="text-align:center; font-weight:700; font-size:1.25rem;">vs</div>
             <div>
-              <div class="card-date" style="margin-bottom:0.25rem;"><%= t('tournaments.pairing.player_b', default: 'Player B') %></div>
-              <%= form_with url: reassign_tournament_tournament_match_path(@tournament, @match), method: :patch, local: true, style: 'display:flex; gap:0.5rem; align-items:center;' do %>
+              <div class="card-date" style="margin-bottom:0.25rem;"><%= t('tournaments.show.pairing.player_b', default: 'Player B') %></div>
+              <%= form_with url: reassign_tournament_tournament_match_path(@tournament, @match), method: :patch, local: true, style: 'display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;' do %>
                 <%= hidden_field_tag :slot, 'b' %>
-                <select name="user_id" class="input" style="min-width:180px;">
+                <select name="user_id" class="input" style="flex:1 1 10rem; min-width:0; max-width:100%;">
                   <option value=""><%= @match.b_user.username %></option>
                   <% @eligible_users.each do |u| %>
                     <option value="<%= u.id %>"><%= u.username %></option>
                   <% end %>
                 </select>
-                <%= submit_tag t('tournaments.pairing.switch', default: 'Switch'), class: 'btn' %>
+                <%= submit_tag t('tournaments.show.pairing.switch', default: 'Switch'), class: 'btn' %>
               <% end %>
             </div>
           </div>
@@ -78,25 +78,25 @@
         <% if Current.user && @tournament.creator_id == Current.user.id %>
           <div style="margin-top:1rem; border-top:1px solid var(--gray-200); padding-top:1rem;">
             <%= form_with model: @match, url: tournament_tournament_match_path(@tournament, @match), method: :patch do |f| %>
-              <div style="display:grid; grid-template-columns: 1fr 60px 1fr; gap:0.75rem; align-items:center;">
+              <div style="display:grid; grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr); gap:0.75rem; align-items:center;">
             <div>
                   <label class="card-date" style="font-style:normal; display:block; margin-bottom:0.25rem;"><%= @match.a_user.username %></label>
-                  <%= number_field_tag 'tournament_match[a_score]', a.score, min: 0, step: 1, required: true, class: "input #{'input-error' if score_error}", style: 'width:100%;', aria: { invalid: score_error } %>
+                  <%= number_field_tag 'tournament_match[a_score]', a.score, min: 0, step: 1, required: true, class: "input #{'input-error' if score_error}", style: 'width:100%; box-sizing:border-box;', aria: { invalid: score_error } %>
               <% if [@tournament.primary_key, @tournament.tiebreak1_key, @tournament.tiebreak2_key].include?('secondary_score_sum') %>
                 <div style="margin-top:0.25rem;">
                   <label class="card-date" style="font-style:normal; display:block; margin-bottom:0.25rem;"><%= t('games.new.secondary_score', default: 'Secondary score') %></label>
-                  <%= number_field_tag 'tournament_match[a_secondary_score]', a.secondary_score, min: 0, step: 1, class: "input #{'input-error' if score_error}", style: 'width:100%;', aria: { invalid: score_error } %>
+                  <%= number_field_tag 'tournament_match[a_secondary_score]', a.secondary_score, min: 0, step: 1, class: "input #{'input-error' if score_error}", style: 'width:100%; box-sizing:border-box;', aria: { invalid: score_error } %>
                 </div>
               <% end %>
                 </div>
                 <div style="text-align:center; font-weight:700; font-size:1.25rem;">vs</div>
             <div>
                   <label class="card-date" style="font-style:normal; display:block; margin-bottom:0.25rem;"><%= @match.b_user.username %></label>
-                  <%= number_field_tag 'tournament_match[b_score]', b.score, min: 0, step: 1, required: true, class: "input #{'input-error' if score_error}", style: 'width:100%;', aria: { invalid: score_error } %>
+                  <%= number_field_tag 'tournament_match[b_score]', b.score, min: 0, step: 1, required: true, class: "input #{'input-error' if score_error}", style: 'width:100%; box-sizing:border-box;', aria: { invalid: score_error } %>
               <% if [@tournament.primary_key, @tournament.tiebreak1_key, @tournament.tiebreak2_key].include?('secondary_score_sum') %>
                 <div style="margin-top:0.25rem;">
                   <label class="card-date" style="font-style:normal; display:block; margin-bottom:0.25rem;"><%= t('games.new.secondary_score', default: 'Secondary score') %></label>
-                  <%= number_field_tag 'tournament_match[b_secondary_score]', b.secondary_score, min: 0, step: 1, class: "input #{'input-error' if score_error}", style: 'width:100%;', aria: { invalid: score_error } %>
+                  <%= number_field_tag 'tournament_match[b_secondary_score]', b.secondary_score, min: 0, step: 1, class: "input #{'input-error' if score_error}", style: 'width:100%; box-sizing:border-box;', aria: { invalid: score_error } %>
                 </div>
               <% end %>
                 </div>
@@ -110,25 +110,25 @@
         <% end %>
       <% else %>
         <%= form_with model: @match, url: tournament_tournament_match_path(@tournament, @match), method: :patch do |f| %>
-          <div style="display:grid; grid-template-columns: 1fr 60px 1fr; gap:0.75rem; align-items:center;">
+          <div style="display:grid; grid-template-columns: minmax(0, 1fr) 60px minmax(0, 1fr); gap:0.75rem; align-items:center;">
             <div>
               <label class="card-date" style="font-style:normal; display:block; margin-bottom:0.25rem;"><%= @match.a_user.username %></label>
-              <%= number_field_tag 'tournament_match[a_score]', nil, min: 0, step: 1, required: true, class: "input #{'input-error' if score_error}", style: 'width:100%;', aria: { invalid: score_error } %>
+              <%= number_field_tag 'tournament_match[a_score]', nil, min: 0, step: 1, required: true, class: "input #{'input-error' if score_error}", style: 'width:100%; box-sizing:border-box;', aria: { invalid: score_error } %>
               <% if [@tournament.primary_key, @tournament.tiebreak1_key, @tournament.tiebreak2_key].include?('secondary_score_sum') %>
                 <div style="margin-top:0.25rem;">
                   <label class="card-date" style="font-style:normal; display:block; margin-bottom:0.25rem;"><%= t('games.new.secondary_score', default: 'Secondary score') %></label>
-                  <%= number_field_tag 'tournament_match[a_secondary_score]', nil, min: 0, step: 1, class: "input #{'input-error' if score_error}", style: 'width:100%;', aria: { invalid: score_error } %>
+                  <%= number_field_tag 'tournament_match[a_secondary_score]', nil, min: 0, step: 1, class: "input #{'input-error' if score_error}", style: 'width:100%; box-sizing:border-box;', aria: { invalid: score_error } %>
                 </div>
               <% end %>
             </div>
             <div style="text-align:center; font-weight:700; font-size:1.25rem;">vs</div>
             <div>
               <label class="card-date" style="font-style:normal; display:block; margin-bottom:0.25rem;"><%= @match.b_user.username %></label>
-              <%= number_field_tag 'tournament_match[b_score]', nil, min: 0, step: 1, required: true, class: "input #{'input-error' if score_error}", style: 'width:100%;', aria: { invalid: score_error } %>
+              <%= number_field_tag 'tournament_match[b_score]', nil, min: 0, step: 1, required: true, class: "input #{'input-error' if score_error}", style: 'width:100%; box-sizing:border-box;', aria: { invalid: score_error } %>
               <% if [@tournament.primary_key, @tournament.tiebreak1_key, @tournament.tiebreak2_key].include?('secondary_score_sum') %>
                 <div style="margin-top:0.25rem;">
                   <label class="card-date" style="font-style:normal; display:block; margin-bottom:0.25rem;"><%= t('games.new.secondary_score', default: 'Secondary score') %></label>
-                  <%= number_field_tag 'tournament_match[b_secondary_score]', nil, min: 0, step: 1, class: "input #{'input-error' if score_error}", style: 'width:100%;', aria: { invalid: score_error } %>
+                  <%= number_field_tag 'tournament_match[b_secondary_score]', nil, min: 0, step: 1, class: "input #{'input-error' if score_error}", style: 'width:100%; box-sizing:border-box;', aria: { invalid: score_error } %>
                 </div>
               <% end %>
             </div>
@@ -137,7 +137,7 @@
             <%= render 'not_played_field', match: @match %>
           <% end %>
           <div style="margin-top:0.75rem;">
-            <%= f.submit 'Save', class: 'btn btn-primary' %>
+            <%= f.submit t('layouts.shared.save', default: 'Save'), class: 'btn btn-primary' %>
           </div>
         <% end %>
       <% end %>

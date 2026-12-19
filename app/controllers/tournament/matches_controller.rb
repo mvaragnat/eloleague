@@ -142,12 +142,12 @@ module Tournament
       unless result.ok
         return redirect_back(
           fallback_location: tournament_tournament_match_path(@tournament, @match),
-          alert: t('tournaments.invalid_swap_target', default: 'Cannot swap with selected player')
+          alert: t('tournaments.show.invalid_swap_target', default: 'Cannot swap with selected player')
         )
       end
 
       redirect_to tournament_tournament_match_path(@tournament, @match),
-                  notice: t('tournaments.pairing_reassigned', default: 'Pairing updated')
+                  notice: t('tournaments.show.pairing_reassigned', default: 'Pairing updated')
     end
 
     private

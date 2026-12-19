@@ -245,6 +245,7 @@ Uniladder is a game tracking and ranking app. Players can track their games and 
 - For Elimination, eligible swap targets are players from other unreported matches at the same depth level in the bracket (i.e., same round of the tree).
 - Swapping is symmetric: selecting a player in the dropdown performs a swap between the two affected matches.
 - Security/validation: only the organizer can swap; only pending matches are eligible; swaps are constrained to the same round/depth.
+- Byes: in Swiss, swapping with the player who has the bye gives the bye (immediate win) to the other player. In Elimination, the player of a bye leaf is already placed in the next match: when a swap changes who holds the bye, that next match is updated too (`SwapPairing#move_bye_winner_to_parent!`).
 
 #### Open match reporting
 - In Open format, the organizer (or any registered participant when allowed) can add games from the Matches panel. The modal lets you select Player A and Player B from registered participants.
